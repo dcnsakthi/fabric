@@ -1,0 +1,64 @@
+{
+  "$comment": "Copy to migration.<environment>.json and edit. Never store secrets here - service principal secrets come from FABRIC_SOURCE_CLIENT_SECRET and FABRIC_TARGET_CLIENT_SECRET.",
+
+  "source": {
+    "tenantId": "00000000-0000-0000-0000-000000000000",
+    "workspace": "Squad-Dev",
+    "folder": "",
+    "recurse": true
+  },
+
+  "target": {
+    "targetTenantId": "11111111-1111-1111-1111-111111111111",
+    "targetWorkspace": "Squad-Prod",
+    "targetFolder": "",
+    "preserveFolderStructure": true,
+    "createTargetFolders": true
+  },
+
+  "selection": {
+    "itemNames": [],
+    "itemTypes": ["All"],
+    "excludeItemNames": ["*_scratch", "tmp-*"]
+  },
+
+  "behavior": {
+    "exportPath": ".staging",
+    "cleanupExport": false,
+    "retryFailed": false,
+    "remapReferences": true,
+    "referenceMap": {
+      "$comment": "Source GUID to target GUID for objects this tool cannot migrate, such as Lakehouses, Warehouses and connections. Create them in the target first, then paste their IDs here."
+    },
+    "requireSemanticModelBindings": false,
+    "semanticModelBindings": [],
+    "stagingPath": null,
+    "overwrite": false,
+    "skipUnsupportedTypes": true,
+    "continueOnError": true,
+    "maxRetry": 3,
+    "unsupportedTypes": [
+      "Lakehouse",
+      "Warehouse",
+      "SQLEndpoint",
+      "SQLDatabase",
+      "MLModel",
+      "MLExperiment",
+      "Dashboard",
+      "Datamart",
+      "PaginatedReport"
+    ]
+  },
+
+  "auth": {
+    "$comment": "mode is the default for both sides. sourceAuthMode/targetAuthMode override it per side. sourceAccount/targetAccount are the expected UPNs for Interactive sign-in; the run fails if a different account signs in.",
+    "mode": "Interactive",
+    "sourceAuthMode": "Interactive",
+    "targetAuthMode": "Interactive",
+    "sourceAccount": "migration.svc@sourcetenant.onmicrosoft.com",
+    "targetAccount": "migration.svc@targettenant.onmicrosoft.com",
+    "sourceClientId": "",
+    "targetClientId": "",
+    "forceLogin": false
+  }
+}

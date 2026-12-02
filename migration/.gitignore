@@ -1,0 +1,5 @@
+.tools/fabric-cli/
+__pycache__/
+.staging/
+config/migration.*.json
+!config/migration.sample.json

@@ -1,0 +1,38 @@
+{
+  "$comment": "Fill tenant IDs. Dependencies resolve by workspace and matching item type/name; use workspaceMappings for overrides. No live targets have been verified.",
+  "source": {
+    "tenantId": "",
+    "workspace": "<To be updated>",
+    "folder": "<To be updated>",
+    "recurse": true
+  },
+  "target": {
+    "targetTenantId": "",
+    "targetWorkspace": "<To be updated>",
+    "targetFolder": "<To be updated>",
+    "preserveFolderStructure": true,
+    "createTargetFolders": true
+  },
+  "selection": {
+    "itemTypes": ["SemanticModel", "Report"],
+    "itemNames": [],
+    "excludeItemNames": []
+  },
+  "behavior": {
+    "exportPath": ".staging",
+    "remapReferences": true,
+    "autoRemapReferences": true,
+    "workspaceMappings": [],
+    "referenceMap": {},
+    "requireSemanticModelBindings": true,
+    "semanticModelBindings": [],
+    "overwrite": false,
+    "continueOnError": false,
+    "skipUnsupportedTypes": true,
+    "maxRetry": 3
+  },
+  "auth": {
+    "mode": "Interactive",
+    "forceLogin": false
+  }
+}
